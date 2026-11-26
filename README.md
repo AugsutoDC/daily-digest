@@ -1,34 +1,33 @@
-# ponto. — edição do dia
+# ponto. — daily digest (site estático)
 
-Protótipo de jornal diário pessoal: atualidades (tecnologia, política, futebol, curiosidade), trilhas de aprendizado e uma música do mundo.
+Jornal diário pessoal: atualidades, aprendizado e música do dia.  
+Site **estático** (Vite) pronto para **GitHub Pages** — sem servidor ligado 24h.
 
-Baseado no layout do Figma Make `ponto.`, com conteúdo da edição de **26 de novembro de 2026** alimentado por fontes públicas.
+## Link no celular (GitHub Pages)
 
-## O que tem nesta edição
+Depois do deploy:
 
-- **Hero:** lançamento do GPT-6.2 Astra e Sol (OpenAI)
-- **Tecnologia:** diretrizes do MEC, recomendações da CGU, licenças de chips
-- **Política:** ajuste fiscal, jornada 5×2, tensão tarifária (tom neutro)
-- **Futebol:** Flamengo campeão do Brasileirão 2026; final da Libertadores (Palmeiras × Estudiantes)
-- **Curiosidade:** petricor / geosmina
-- **Aprenda hoje:** Finanças, Inglês, Chinês + rodízio (DevOps / IA / Música)
-- **Exercício:** aparece em quintas e domingos (revisão do rodízio)
-- **Música do dia:** seleção rotativa internacional
-- **Versão Zap:** resumo copiável para WhatsApp
+**https://augsutodc.github.io/daily-digest/**
 
-## Como rodar
+## Rodar local
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre em [http://127.0.0.1:3847](http://127.0.0.1:3847).
+## Build estático
 
-## Atualizar a edição
+```bash
+npm run build
+```
 
-Edite `src/data/edition.ts` com o conteúdo do dia (notícias, fontes, futebol). As lições de aprendizado e o rodízio ficam em `src/App.tsx` (constantes `dailyLessons`, `cycleLessons`, `musicSelections`).
+Artefatos em `dist/`. O workflow `.github/workflows/deploy-pages.yml` publica automaticamente a cada push em `main`.
+
+## Atualizar a edição do dia
+
+Edite `src/data/edition.ts` e faça push em `main`. O Actions reconstrói o site.
 
 ## Stack
 
-Vite · React 19 · TypeScript · Tailwind CSS 4
+Vite · React 19 · TypeScript · Tailwind CSS 4 · GitHub Pages
